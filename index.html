@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0">
+  <title>পরীক্ষার ফলাফল | ভাইভা নোটিফিকেশন</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, 'Noto Sans Bengali', sans-serif;
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .polish-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(255, 215, 0, 0.08) 0%, transparent 45%),
+                  radial-gradient(circle at 70% 60%, rgba(192, 192, 192, 0.1) 0%, transparent 50%);
+      backdrop-filter: blur(0.5px);
+    }
+
+    .glass-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 700px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 3rem 3rem 2.5rem 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 30px 55px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(255, 255, 255, 0.2);
+      padding: 2.5rem 2rem 2rem 2rem;
+      transition: all 0.3s ease;
+      animation: floatPolish 4s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatPolish {
+      0% { transform: translateY(0px); box-shadow: 0 30px 55px rgba(0,0,0,0.6), 0 0 15px rgba(212, 175, 55, 0.5); }
+      100% { transform: translateY(-8px); box-shadow: 0 45px 65px rgba(0,0,0,0.7), 0 0 30px rgba(255, 223, 100, 0.7); }
+    }
+
+    h1 {
+      text-align: center;
+      font-weight: 600;
+      font-size: 2.4rem;
+      letter-spacing: 2px;
+      color: #f5e7c6;
+      text-shadow: 0 4px 15px #00000040, 0 0 10px #d4af37;
+      margin-bottom: 0.5rem;
+      word-spacing: 4px;
+      background: linear-gradient(180deg, #ffd966 20%, #f0b27a 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #ccd6e0;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      font-style: italic;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.5);
+      padding-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .subtitle span {
+      background: rgba(0,0,0,0.4);
+      padding: 0.3rem 1.2rem;
+      border-radius: 30px;
+      color: #f9e076;
+    }
+
+    .search-area {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 15px 0 20px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #e9e2c9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.8rem;
+      margin-left: 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    input {
+      background: rgba(10, 20, 35, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      border-radius: 60px;
+      padding: 16px 22px;
+      font-size: 1.1rem;
+      color: #f5e7c6;
+      outline: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+      letter-spacing: 0.5px;
+    }
+
+    input:focus {
+      border-color: #fbbf24;
+      box-shadow: 0 0 25px #fbbf24aa, 0 6px 15px black;
+      background: rgba(15, 25, 45, 0.9);
+      color: white;
+    }
+
+    input::placeholder {
+      color: #a8b9d0;
+      font-weight: 300;
+    }
+
+    .button-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    button {
+      background: radial-gradient(circle at 30% 20%, #f9e076, #b68b2c);
+      border: none;
+      padding: 16px 45px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1.3rem;
+      letter-spacing: 1.5px;
+      color: #0a0f1c;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5), 0 4px 8px black;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #ffdf85;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+      box-shadow: 0 15px 35px #fbbf24cc, 0 0 30px gold;
+      background: radial-gradient(circle at 30% 20%, #ffe484, #c9972c);
+      color: #000;
+    }
+
+    .hint {
+      color: #b9c7dd;
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: 15px;
+      opacity: 0.9;
+    }
+
+    .contact-footer {
+      margin-top: 28px;
+      text-align: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.4);
+      padding-top: 18px;
+      color: #d1d5db;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-footer a {
+      color: #fcd34d;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .contact-footer a:hover {
+      color: #fff;
+      text-shadow: 0 0 10px gold;
+    }
+
+    .contact-icons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0.2s, opacity 0.3s ease;
+    }
+
+    .popup-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .popup-card {
+      background: linear-gradient(135deg, #1a1f2f 0%, #0b1120 100%);
+      border: 2px solid #d4af37;
+      border-radius: 4rem 4rem 3rem 3rem;
+      padding: 2.5rem 2rem;
+      max-width: 520px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 70px #fbbf24, 0 20px 50px black;
+      animation: popGlow 0.5s ease-out;
+      transform: scale(1);
+      position: relative;
+    }
+
+    @keyframes popGlow {
+      0% { transform: scale(0.7); opacity: 0; box-shadow: 0 0 10px gold; }
+      80% { transform: scale(1.03); }
+      100% { transform: scale(1); opacity: 1; box-shadow: 0 0 70px #fbbf24; }
+    }
+
+    .popup-card h2 {
+      font-size: 2rem;
+      color: #ffd966;
+      text-shadow: 0 0 20px black;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+      background: linear-gradient(180deg, #f9e076, #d4a017);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .popup-card .message {
+      color: #e5e7eb;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin: 18px 0;
+      background: rgba(255,255,240,0.08);
+      padding: 14px;
+      border-radius: 30px;
+      backdrop-filter: blur(5px);
+      text-align: center;
+    }
+
+    .popup-card .highlight {
+      color: #fcd34d;
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: block;
+      margin: 10px 0;
+    }
+
+    .venue-box {
+      background: rgba(212, 175, 55, 0.12);
+      border-left: 4px solid #fbbf24;
+      padding: 16px 18px;
+      border-radius: 16px;
+      margin-top: 14px;
+      color: #f1e4c6;
+      font-weight: 500;
+      line-height: 1.8;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .venue-line {
+      display: block;
+      margin: 2px 0;
+    }
+
+    .popup-contact {
+      margin-top: 15px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      border-top: 1px dashed #4b5563;
+      padding-top: 10px;
+    }
+
+    .popup-contact a {
+      color: #fbbf24;
+      text-decoration: none;
+    }
+
+    .close-btn {
+      background: #d4af37;
+      border: none;
+      color: #0a0f1c;
+      font-weight: bold;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 5px 15px rgba(255,215,0,0.6);
+      border: 1px solid white;
+    }
+
+    .close-btn:hover {
+      background: #fbbf24;
+      box-shadow: 0 0 25px gold;
+    }
+
+    .error-msg {
+      color: #ffb4a2;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 480px) {
+      .glass-card {
+        padding: 1.8rem 1.2rem;
+      }
+      h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="polish-bg"></div>
+
+<div class="glass-card">
+  <h1>✨ রেজাল্ট পোর্টাল ✨</h1>
+  <div class="subtitle">
+    <span>📞 ফোন অথবা 📋 রোল</span>
+  </div>
+
+  <div class="search-area">
+    <div class="input-group">
+      <label>📱 ফোন নাম্বার</label>
+      <input type="text" id="phoneInput" placeholder="উদাহরণ: 1714366621" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label>🔢 রোল নাম্বার</label>
+      <input type="text" id="rollInput" placeholder="উদাহরণ: 75600296">
+    </div>
+  </div>
+
+  <div class="button-wrapper">
+    <button id="checkBtn">🔍 ফলাফল দেখুন</button>
+  </div>
+  <div class="hint" id="liveHint">
+    ✦ ফোন অথবা রোল নাম্বার লিখুন ✦
+  </div>
+  <div id="errorDisplay" class="error-msg"></div>
+
+  <div class="contact-footer">
+    <div style="font-weight: 500; color: #e5e7eb;">📞 যেকোনো তথ্যের জন্য যোগাযোগ</div>
+    <div class="contact-icons">
+      <a href="https://bd.linkedin.com/in/mdsajib-sheikh" target="_blank" rel="noopener noreferrer">
+        💼 LinkedIn
+      </a>
+      <a href="https://wa.me/+8801409630347" target="_blank" rel="noopener noreferrer">
+        💬 WhatsApp: +8801409630347
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-card">
+    <h2>🎉 অভিনন্দন! 🎉</h2>
+    <div class="message">
+      <span style="font-size:1.6rem; display:block;">✅</span>
+      <span id="popupTextLine1" style="display:block; font-weight:600; margin-bottom:5px;">আপনি লিখিত পরীক্ষায় উত্তীর্ণ হয়েছেন।</span>
+      <span class="highlight" id="popupDateTime">📅 ২১-০৬-২০২৬ ⏰ সকাল ৯:০০ টা</span>
+      <div class="venue-box" id="popupVenue">
+        <span class="venue-line">📍 উপ-পরিচালকের কার্যালয়, যুব উন্নয়ন অধিদপ্তর</span>
+        <span class="venue-line">যুব ভবন, কৃষ্ণ নগর, দূর্গাপুর, আলেখার চর, বিশ্ব রোড, কুমিল্লা</span>
+      </div>
+      <span style="display:block; margin-top:12px; font-weight:500;">✨ আপনার ভাইভা অনুষ্ঠিত হবে ✨</span>
+    </div>
+    <div class="popup-contact">
+      ℹ️ সাহায্য লাগলে: <a href="https://wa.me/+8801409630347" target="_blank">WhatsApp</a> • 
+      <a href="https://bd.linkedin.com/in/mdsajib-sheikh" target="_blank">LinkedIn</a>
+    </div>
+    <button class="close-btn" id="closePopupBtn">✨ বুঝেছি ✨</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const students = [
+      { name: "Akash Roy Pranta", phone: "1714366621", roll: "75600296" },
+      { name: "Somia", phone: "1343448974", roll: "75600336" },
+      { name: "Faisal Mahmud", phone: "1811307533", roll: "75600569" },
+      { name: "SHAKIL HASAN", phone: "1625531212", roll: "75600443" },
+      { name: "NADIYA SULTANA", phone: "1325160425", roll: "75600456" },
+      { name: "Hasimul Alam Safwan", phone: "1606594054", roll: "75600418" },
+      { name: "MD. ANISUR RAHMAN", phone: "1560008707", roll: "75600159" },
+      { name: "Faysal Alam", phone: "1576553548", roll: "75600341" },
+      { name: "Amena Akter", phone: "1636586460", roll: "75600352" },
+      { name: "Abdullah Al Afif", phone: "1690090399", roll: "75600374" },
+      { name: "Nusrat Jahan", phone: "1608288703", roll: "75600398" },
+      { name: "Naymul Islam", phone: "1869236241", roll: "75600139" },
+      { name: "MD. GOLAM ROBBANI RIYAD", phone: "1538392115", roll: "75600396" },
+      { name: "TARANNUM KHAN", phone: "1805212287", roll: "75600413" },
+      { name: "Urmy", phone: "1973891675", roll: "75600452" },
+      { name: "Ashraful Alam Chowdhury", phone: "1633377999", roll: "75600485" },
+      { name: "Salma Akter", phone: "1603454540", roll: "75600533" },
+      { name: "Mohammed Yeasin", phone: "1968152601", roll: "75600142" },
+      { name: "Kartik Chandra Shil", phone: "1521564597", roll: "75600275" },
+      { name: "Md. Iftekhar Jahan", phone: "1340928529", roll: "75600337" },
+      { name: "MAINUL HASAN SIAM", phone: "1687361236", roll: "75600417" },
+      { name: "Md.Shurov Hasan", phone: "1798003669", roll: "75600107" },
+      { name: "Awolad Hossain Siam", phone: "1646517468", roll: "75600124" },
+      { name: "Sharmin Akter", phone: "1324592144", roll: "75600314" },
+      { name: "Asibul Islam Tamim", phone: "1829577204", roll: "75600489" },
+      { name: "shakil miazi", phone: "1303311735", roll: "75600544" },
+      { name: "Md.Shoheb Bhuiyan", phone: "1976194009", roll: "75600260" },
+      { name: "Rafiul Azam Nirob", phone: "1891922289", roll: "75600459" },
+      { name: "Rupali Akter", phone: "1575807083", roll: "75600484" },
+      { name: "Fatema Akter", phone: "1347055290", roll: "75600562" },
+      { name: "SUHANA TABASSUM", phone: "1625771312", roll: "75600031" },
+      { name: "MIS SABIHA ZANNAT MAHI", phone: "1799260255", roll: "75600292" },
+      { name: "ISRAT JAHAN BHUIYAN RIYA", phone: "1925514059", roll: "75600293" },
+      { name: "Md Arif Haider Bhuiyan", phone: "1967892078", roll: "75600360" },
+      { name: "MD. Mofazzal Hossain", phone: "1711199030", roll: "75600077" },
+      { name: "Mst Samiya Islam", phone: "1869645620", roll: "75600146" },
+      { name: "Ayesa Akter", phone: "1602003526", roll: "75600283" },
+      { name: "MD.Saidul Islam Mridha", phone: "1814270498", roll: "75600327" },
+      { name: "Aysha Siddika Mysha", phone: "1921454911", roll: "75600339" },
+      { name: "Md. Rakib Hossain", phone: "1890517648", roll: "75600342" },
+      { name: "ASMA FAHIM BENU", phone: "1317671462", roll: "75600399" },
+      { name: "Sohel Rana", phone: "1331021841", roll: "75600422" },
+      { name: "HABIBA AKTER", phone: "1606690081", roll: "75600501" },
+      { name: "Nahid Hasan Siam", phone: "1617723447", roll: "75600506" },
+      { name: "Jinnat Uddin Jishan", phone: "1888274206", roll: "75600509" },
+      { name: "Proshanto Mondol Antor", phone: "1869138834", roll: "75600516" },
+      { name: "FAREA HOSSAIN RABAB", phone: "1810522066", roll: "75600565" },
+      { name: "Sagorika", phone: "1304605577", roll: "75600063" },
+      { name: "Mehedi Hasan Nasif", phone: "1880906723", roll: "75600150" },
+      { name: "Shamima Akter", phone: "1729364923", roll: "75600235" },
+      { name: "Mahedi Siyam", phone: "1758022996", roll: "75600410" },
+      { name: "Jannatul faiza", phone: "1647152639", roll: "75600510" },
+      { name: "MD FARHAN ALAM JISHAN", phone: "1815150380", roll: "75600532" },
+      { name: "Habiba Akter Noha", phone: "1316735715", roll: "75600073" },
+      { name: "Md. Kamrul Hasan", phone: "1876441492", roll: "75600157" },
+      { name: "Shaon", phone: "1887641660", roll: "75600239" },
+      { name: "Fatema Akter Sharna", phone: "1635740112", roll: "75600344" },
+      { name: "Rojina Akter Mim", phone: "1703359580", roll: "75600359" },
+      { name: "Mst. Mohsena Akter", phone: "1518943888", roll: "75600455" },
+      { name: "Md. Shahadat Hossain", phone: "1723516029", roll: "75600466" },
+      { name: "Muntakim Mahmud Mojumder", phone: "1758691000", roll: "75600491" },
+      { name: "Maria Sultana Monni", phone: "1890719130", roll: "75600559" },
+      { name: "Mohammad shadat Hossain", phone: "1812778735", roll: "75600566" },
+      { name: "Md.Reazul Islam Rijon", phone: "1841515824", roll: "75600041" },
+      { name: "Umme Kulsum", phone: "1521719716", roll: "75600066" },
+      { name: "MD SAYMON", phone: "1749092931", roll: "75600135" },
+      { name: "arafat rahman", phone: "1762239333", roll: "75600173" },
+      { name: "Abdullah Al Noman", phone: "1832704567", roll: "75600215" },
+      { name: "MD RIFAT HOSSAIN", phone: "1902358890", roll: "75600274" },
+      { name: "Md.Nayem uddin tanim", phone: "1601180079", roll: "75600280" },
+      { name: "Al amin", phone: "1902628986", roll: "75600323" },
+      { name: "SULTANA AKTER", phone: "1901329992", roll: "75600429" },
+      { name: "Md. Golam Rabbi", phone: "1829775984", roll: "75600483" },
+      { name: "khadeza akter nasrin", phone: "1860109830", roll: "75600564" },
+      { name: "AHKI MONY", phone: "1874358888", roll: "75600039" },
+      { name: "TAHOSIN KASHEM RIMEL", phone: "1888338657", roll: "75600131" },
+      { name: "Kazi Md Yousuf", phone: "1828798105", roll: "75600203" },
+      { name: "Hafsa Jannat", phone: "1897924025", roll: "75600230" },
+      { name: "Md Sohorab Ullah Sourav", phone: "1609057372", roll: "75600237" },
+      { name: "Shahmoon Shakira Atoshe", phone: "1711221073", roll: "75600269" },
+      { name: "MD SAYFUL ISLAM", phone: "1645117308", roll: "75600446" },
+      { name: "Tania Akter", phone: "1821929471", roll: "75600470" },
+      { name: "Md Arifur Rahaman", phone: "1886100135", roll: "75600490" },
+      { name: "OMAR FARUK RAJU", phone: "1813864070", roll: "75600530" },
+      { name: "jabed ahmed sabbir", phone: "1871403105", roll: "75600535" },
+      { name: "SAIDUL AHAD", phone: "1864407886", roll: "75600108" },
+      { name: "Kamrun Nahar", phone: "1725410256", roll: "75600310" },
+      { name: "FARJANA AKTER MUNNI", phone: "1882192709", roll: "75600548" },
+      { name: "Maisha Jahan", phone: "1729448637", roll: "75600210" },
+      { name: "Sumaiya Akter", phone: "1876157255", roll: "75600234" },
+      { name: "Ankon Saha", phone: "1872704511", roll: "75600264" },
+      { name: "Ritu Rani Das", phone: "1979427502", roll: "75600377" },
+      { name: "Iren sultana", phone: "1815759904", roll: "75600060" },
+      { name: "Abdul Mukit", phone: "1646533339", roll: "75600168" },
+      { name: "MD IMTIAJ ALAM", phone: "1400175353", roll: "75600170" },
+      { name: "Shahrin Shaira Oishe", phone: "1822195593", roll: "75600266" },
+      { name: "RIZON", phone: "1643005426", roll: "75600273" },
+      { name: "Md.Atikur Rahman", phone: "1703929978", roll: "75600325" },
+      { name: "Aysha Ibnat", phone: "1891462107", roll: "75600479" },
+      { name: "Arfan Hossain Rafsan", phone: "1876316771", roll: "75600508" },
+      { name: "Md. Arifur Rahman Babu", phone: "1554873490", roll: "75600512" },
+      { name: "Najma Akter", phone: "1889216210", roll: "75600567" },
+      { name: "Salma Akter Munni", phone: "1828428638", roll: "75600214" },
+      { name: "PARHANA AKTER", phone: "1755064927", roll: "75600364" },
+      { name: "Diba Rani Shil", phone: "1830261709", roll: "75600415" },
+      { name: "ISRAT JAHAN MILI", phone: "1917240961", roll: "75600419" },
+      { name: "MD ABDULLAH", phone: "1621539402", roll: "75600008" },
+      { name: "Mostafizur Rahman", phone: "1305286551", roll: "75600279" },
+      { name: "Arpita Rani Shill", phone: "1872893586", roll: "75600378" },
+      { name: "Tamanna", phone: "1964420156", roll: "75600043" },
+      { name: "MST: Sharmin Akter", phone: "1627015734", roll: "75600447" },
+      { name: "Mansura Akter", phone: "1850590711", roll: "75600085" },
+      { name: "MD. ISMAIL HOSSAIN SHIFAT", phone: "1990859693", roll: "75600090" },
+      { name: "Saimun Hasan", phone: "1781043401", roll: "75600110" },
+      { name: "Shanjida Akter Liza", phone: "1636570599", roll: "75600120" },
+      { name: "Most. Shamsun Nahar", phone: "1866131891", roll: "75600412" },
+      { name: "Hanufa Akter", phone: "1893838508", roll: "75600448" },
+      { name: "Iftakher abdulla", phone: "1617589833", roll: "75600476" },
+      { name: "SHOURAV CHANDRA BARMON", phone: "1645962411", roll: "75600287" },
+      { name: "Afsana Nur Nowrin", phone: "1568830600", roll: "75600192" },
+      { name: "Ms khadiza akter", phone: "1812329392", roll: "75600224" },
+      { name: "Tamanna Akter", phone: "1946119671", roll: "75600492" },
+      { name: "Forhad Hossain", phone: "1760167689", roll: "75600147" },
+      { name: "Ratri Rani Das", phone: "1817634164", roll: "75600389" },
+      { name: "JAHIDUL ISLAM JIHAD", phone: "1777803934", roll: "75600465" },
+      { name: "ALIF HOSSAIN", phone: "1879327238", roll: "75600527" },
+      { name: "Sahinur Akter", phone: "1858026771", roll: "75600087" },
+      { name: "Nafiz Uddin Sifat", phone: "1978220873", roll: "75600549" },
+      { name: "Md Shakib Hossen Bhuiyan", phone: "1746058503", roll: "75600463" },
+      { name: "Mishu Das", phone: "1331320900", roll: "75600089" }
+    ];
+
+    const phoneInput = document.getElementById('phoneInput');
+    const rollInput = document.getElementById('rollInput');
+    const checkBtn = document.getElementById('checkBtn');
+    const errorDisplay = document.getElementById('errorDisplay');
+    const popupOverlay = document.getElementById('popupOverlay');
+    const closePopupBtn = document.getElementById('closePopupBtn');
+    const popupTextLine1 = document.getElementById('popupTextLine1');
+    const liveHint = document.getElementById('liveHint');
+
+    function cleanInput(str) {
+      return str.trim();
+    }
+
+    function showCongratulationsPopup(studentName) {
+      if (studentName) {
+        popupTextLine1.innerText = "✅ " + studentName + ", আপনি লিখিত পরীক্ষায় উত্তীর্ণ হয়েছেন।";
+      } else {
+        popupTextLine1.innerText = "✅ আপনি লিখিত পরীক্ষায় উত্তীর্ণ হয়েছেন।";
+      }
+      popupOverlay.classList.add('active');
+    }
+
+    function hidePopup() {
+      popupOverlay.classList.remove('active');
+    }
+
+    function searchResult() {
+      const phoneVal = cleanInput(phoneInput.value);
+      const rollVal = cleanInput(rollInput.value);
+      
+      errorDisplay.innerText = '';
+      
+      if (phoneVal === '' && rollVal === '') {
+        errorDisplay.innerText = '⚠️ অনুগ্রহ করে ফোন বা রোল নাম্বার লিখুন।';
+        liveHint.innerText = '✦ অন্তত একটি তথ্য দিন ✦';
+        return;
+      }
+
+      let foundStudent = null;
+
+      if (phoneVal !== '' && rollVal !== '') {
+        for (let student of students) {
+          if (student.phone === phoneVal && student.roll === rollVal) {
+            foundStudent = student;
+            break;
+          }
+        }
+        if (!foundStudent) {
+          errorDisplay.innerText = '❌ ফোন ও রোলের সমন্বয়ে কেউ পাওয়া যায়নি।';
+          liveHint.innerText = '🔎 উভয় তথ্য সঠিক কিনা দেখুন।';
+          return;
+        }
+      } else {
+        for (let student of students) {
+          if ((phoneVal !== '' && student.phone === phoneVal) || 
+              (rollVal !== '' && student.roll === rollVal)) {
+            foundStudent = student;
+            break;
+          }
+        }
+        if (!foundStudent) {
+          errorDisplay.innerText = '❌ শিক্ষার্থী পাওয়া যায়নি। তথ্য যাচাই করুন।';
+          liveHint.innerText = '📋 কোনো রেকর্ড মেলেনি।';
+          return;
+        }
+      }
+
+      if (foundStudent) {
+        liveHint.innerText = "🎓 পাওয়া গেছে: " + foundStudent.name;
+        errorDisplay.innerText = ''; 
+        showCongratulationsPopup(foundStudent.name);
+      } else {
+        errorDisplay.innerText = '❌ কোনো মিল পাওয়া যায়নি।';
+      }
+    }
+
+    checkBtn.addEventListener('click', searchResult);
+
+    phoneInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') searchResult();
+    });
+    rollInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') searchResult();
+    });
+
+    closePopupBtn.addEventListener('click', hidePopup);
+    
+    popupOverlay.addEventListener('click', function(e) {
+      if (e.target === popupOverlay) {
+        hidePopup();
+      }
+    });
+
+    phoneInput.addEventListener('input', function() {
+      if (phoneInput.value.trim() !== '' || rollInput.value.trim() !== '') {
+        liveHint.innerText = '✨ চেক বাটনে ক্লিক করুন ✨';
+      } else {
+        liveHint.innerText = '✦ ফোন অথবা রোল নাম্বার লিখুন ✦';
+      }
+      errorDisplay.innerText = '';
+    });
+    rollInput.addEventListener('input', function() {
+      if (phoneInput.value.trim() !== '' || rollInput.value.trim() !== '') {
+        liveHint.innerText = '✨ চেক বাটনে ক্লিক করুন ✨';
+      } else {
+        liveHint.innerText = '✦ ফোন অথবা রোল নাম্বার লিখুন ✦';
+      }
+      errorDisplay.innerText = '';
+    });
+
+    window.addEventListener('load', () => {
+      phoneInput.value = '';
+      rollInput.value = '';
+      liveHint.innerText = '✦ ফোন অথবা রোল নাম্বার লিখুন ✦';
+    });
+  })();
+</script>
+</body>
+</html>
